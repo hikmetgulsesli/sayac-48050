@@ -1,0 +1,273 @@
+# Sayac-48050 — Ürün Gereksinimleri Dokümanı (PRD)
+
+## 1. Genel Bakış
+
+Sayac-48050, kullanıcıların sayısal değerleri artırma, azaltma ve sıfırlama işlemlerini gerçekleştirebilecekleri basit ama erişilebilir bir web sayacı uygulamasıdır. Uygulama tarayıcıda localStorage ile veri kalıcılığı sağlar, böylece kullanıcılar sayfa kapansa bile verilerini kaybeder. Türkçe arayüz ile yerel kullanıcılara doğal bir deneyim sunar.
+
+Hedef kitle: Günlük kullanıcılar, öğrenciler, işletme sahipleri (stok sayımı, ziyaretçi sayacı, egzersiz takibi gibi basit ihtiyaçlar için).
+
+---
+
+## 2. Hedefler
+
+- **Artırım/Azaltım/Sıfırla**: Kullanıcı sayıyı kolayca artırabilir, azaltabilir ve sıfırlayabilir.
+- **Veri Kalıcılığı**: localStorage ile sayac değeri tarayıcıda saklanır, sayfa yenilense bile korunur.
+- **Geçmiş Takibi**: Son 5 sayac değeri history listesinde tutulur ve istenildiğinde geri yüklenebilir.
+- **Tema Desteği**: Açık ve koyu tema seçeneği ile kullanıcı tercihine göre görünüm değiştirir.
+- **WCAG 2.1 AA Erişilebilirlik**: Klavye navigasyonu, ekran okuyucu desteği, yeterli kontrast oranı.
+- **Mobil Uyumluluk**: 320px'den 1920px'e kadar tüm ekran boyutlarında düzgün çalışır.
+- **Hızlı Yükleme**: İlk yükleme 2 saniyeden kısa, etkileşim 100ms içinde yanıt verir.
+
+---
+
+## 3. Tech Stack Detayı
+
+| Katman | Teknoloji |
+|--------|-----------|
+| Framework | React 18 |
+| Build Tool | Vite 5.x |
+| Language | TypeScript |
+| Styling | Tailwind CSS 3.x |
+| State Management | React useState + useReducer |
+| Storage | localStorage API |
+| Icons | Lucide React |
+| Fonts | Inter (body), Space Grotesk (headings) |
+| Testing | Vitest + React Testing Library |
+
+---
+
+## 4. Fonksiyonel Gereksinimler
+
+### 4.1 Sayac Değeri Kontrolü
+
+- **Artır butonu**: Mevcut değeri 1 artırır. Buton etiketi: "Arttır" (+ simgesi ile).
+- **Azalt butonu**: Mevcut değeri 1 azaltır. Negatif değerlere izin verilir. Buton etiketi: "Azalt" (− simgesi ile).
+- **Sıfırla butonu**: Sayac değerini 0'a getirir. Onay modalı gösterir: "Sayac sıfırlanacak. Onaylıyor musunuz?"
+- **Görüntüleme**: Sayac değeri büyük font ile ekranda gösterilir. Format: tam sayı, negatif önünde eksi işareti.
+
+### 4.2 Geçmiş (History)
+
+- **Otomatik Kaydetme**: Her artırım, azaltım veya sıfırlama işleminde mevcut değer geçmişe eklenir.
+- **Maksimum 5 Kayıt**: En eski kayıt silinerek her zaman son 5 değer tutulur.
+- **Görüntüleme Formatı**: "Değer: 42 — 18.04.2026 16:05" şeklinde.
+- **Geri Yükleme**: Geçmiş listedeki bir kayda tıklayarak o değere geri dönülebilir.
+- **Temizleme**: "Geçmişi Temizle" butonu ile tüm geçmiş silinir. Onay gerekir.
+- **Boş Durum**: "Henüz kayıt yok" mesajı gösterilir.
+
+### 4.3 Tema Değiştirme
+
+- **Açık Tema**: Beyaz arka plan, koyu metin, mavi tonlarda butonlar.
+- **Koyu Tema**: Koyu gri arka plan (#1a1a2e), açık metin (#ffffff), turuncu tonlarında butonlar.
+- **Geçiş Butonu**: Header'da tema simgesi (Güneş/Ay). Türkçe tooltip: "Tema Değiştir".
+- **Tercih Kalıcılığı**: Seçilen tema localStorage'da saklanır, sayfa yenilense bile korunur.
+- **Sistem Tercihi**: Tarayıcının prefers-color-scheme ile başlangıç teması belirlenir.
+
+### 4.4 Erişilebilirlik (WCAG 2.1 AA)
+
+- Tüm butonlar klavye ile erişilebilir (Tab, Enter, Space).
+- ARIA etiketleri: aria-label ile buton açıklamaları.
+- Focus state: 2px solid primary renk outline.
+- Kontrast: Normal metin için 4.5:1, büyük metin için 3:1 minimum.
+- Touch hedefleri: Minimum 44x44px.
+- Ekran okuyucu: aria-live="polite" ile sayac değeri değişikliği duyurulur.
+
+---
+
+## 5. Veri Modeli
+
+### 5.1 CounterState
+
+```typescript
+interface CounterState {
+  value: number;           // Mevcut sayac değeri
+  history: HistoryItem[];   // Son 5 değer listesi
+  theme: 'light' | 'dark'; // Aktif tema
+}
+
+interface HistoryItem {
+  id: string;              // Benzersiz ID (uuid)
+  value: number;           // Kaydedilen değer
+  timestamp: number;        // Unix timestamp (ms)
+}
+```
+
+### 5.2 localStorage Yapısı
+
+Key: `sayac-48050-state`
+```json
+{
+  "value": 42,
+  "history": [
+    { "id": "uuid-1", "value": 43, "timestamp": 1713444300000 },
+    { "id": "uuid-2", "value": 42, "timestamp": 1713444290000 }
+  ],
+  "theme": "dark"
+}
+```
+
+---
+
+## 6. UI/UX Gereksinimleri
+
+### 6.1 Design System — Aesthetic: Minimal + Playful
+
+**Renk Paleti (Koyu Tema):**
+| Element | Hex |
+|---------|-----|
+| Background | #1a1a2e |
+| Surface | #16213e |
+| Primary | #e94560 |
+| Secondary | #0f9b6e |
+| Text | #ffffff |
+| Text Muted | #a0a0a0 |
+| Border | #2d2d44 |
+| Error | #e74c3c |
+| Success | #0f9b6e |
+
+**Renk Paleti (Açık Tema):**
+| Element | Hex |
+|---------|-----|
+| Background | #f5f5f5 |
+| Surface | #ffffff |
+| Primary | #3b82f6 |
+| Secondary | #10b981 |
+| Text | #1a1a2e |
+| Text Muted | #6b7280 |
+| Border | #e5e7eb |
+| Error | #ef4444 |
+| Success | #10b981 |
+
+**Tipografi:**
+| Element | Font | Boyut | Ağırlık |
+|---------|------|-------|---------|
+| Sayac Değeri | Space Grotesk | 96px | 700 |
+| Başlık | Space Grotesk | 24px | 600 |
+| Buton Metni | Inter | 18px | 500 |
+| Body | Inter | 16px | 400 |
+| Küçük Metin | Inter | 14px | 400 |
+
+**Icon Library:** Lucide React
+**Spacing Scale:** 4 / 8 / 16 / 24 / 32 / 48 / 64 px
+**Border Radius:** 8px (küçük), 12px (orta), 16px (büyük)
+
+### 6.2 Bileşen Tanımları
+
+**CounterDisplay:**
+- Büyük merkezi sayı gösterimi
+- 96px font, 700 ağırlık
+- Animasyonlu sayı değişimi (scale + fade, 200ms)
+
+**ActionButton:**
+- 64x64px minimum touch hedefi
+- 3 varyant: primary (artır), secondary (azalt), danger (sıfırla)
+- Hover: brightness(1.1), scale(1.02)
+- Active: scale(0.98), brightness(0.9)
+- Focus: 2px outline
+
+**HistoryList:**
+- Dikey scroll, max 5 öğe görünür
+- Her öğe: değer + zaman damgası
+- Tıklanabilir öğeler, hover durumu
+- Boş durum: "Henüz kayıt yok" centered
+
+**ThemeToggle:**
+- Icon buton (Güneş/Ay simgeleri)
+- Tooltip: "Tema Değiştir"
+- Smooth transition (300ms)
+
+---
+
+## 7. Non-Functional Requirements
+
+### 7.1 Performans
+- İlk yükleme: < 1.5 saniye (Lighthouse)
+- Buton yanıtı: < 50ms
+- Bundle boyutu: < 100KB (gzip)
+- 60 FPS animasyonlar
+
+### 7.2 Erişilebilirlik (WCAG 2.1 AA)
+- Klavye navigasyonu: Tab ile tüm elementlere erişim
+- Screen reader: aria-live ile değer değişikliği duyurusu
+- Kontrast oranı: >= 4.5:1 (normal metin), >= 3:1 (büyük metin)
+- Focus indicators: Tüm interactive elementlerde görünür
+- Touch hedefleri: >= 44x44px
+
+### 7.3 Tarayıcı Desteği
+- Chrome 90+, Firefox 88+, Safari 14+, Edge 90+
+- iOS Safari 14+, Android Chrome 90+
+- Responsive: 320px (mobil) → 1920px (desktop)
+
+### 7.4 Güvenlik
+- XSS koruması: React'ın default escaping yeterli
+- localStorage verisi kullanıcı tarayıcısında saklanır, sunucuya gönderilmez
+
+---
+
+## 8. Proje Yapısı
+
+```
+sayac-48050/
+├── src/
+│   ├── components/
+│   │   ├── CounterDisplay.tsx
+│   │   ├── ActionButton.tsx
+│   │   ├── HistoryList.tsx
+│   │   ├── ThemeToggle.tsx
+│   │   └── ConfirmModal.tsx
+│   ├── hooks/
+│   │   ├── useCounter.ts
+│   │   ├── useHistory.ts
+│   │   └── useTheme.ts
+│   ├── types/
+│   │   └── index.ts
+│   ├── utils/
+│   │   └── storage.ts
+│   ├── App.tsx
+│   ├── main.tsx
+│   └── index.css
+├── index.html
+├── package.json
+├── vite.config.ts
+├── tailwind.config.js
+├── tsconfig.json
+└── README.md
+```
+
+---
+
+## 9. Window State
+
+```typescript
+window.app = {
+  state: 'idle', // idle | loading | error
+  counter: {
+    value: number,
+    history: HistoryItem[],
+    theme: 'light' | 'dark'
+  }
+}
+```
+
+---
+
+## 10. Ekranlar (Screens)
+
+| # | Ekran Adı | Tür | Açıklama |
+|---|-----------|-----|----------|
+| 1 | Ana Sayac Ekranı | main | Merkezi sayac değeri, artır/azalt/sıfırla butonları, tema değiştirici |
+| 2 | Geçmiş Panelı | sidebar | Son 5 sayac değeri listesi, geri yükleme ve temizleme |
+| 3 | Sıfırlama Onay Modalı | modal | "Sayac sıfırlanacak. Onaylıyor musunuz?" mesajlı onay dialogu |
+| 4 | Tema Değişikliği | transition | Açık/koyu tema arasındaki smooth geçiş animasyonu |
+| 5 | Boş Geçmiş Durumu | empty-state | "Henüz kayıt yok" mesajı ile geçmiş listenin boş hali |
+| 6 | Mobil Uyumlu Düzen | responsive | 320px-480px mobil görünüm, dikey buton düzeni |
+
+Generate a SEPARATE screen design for EVERY page, view, modal, dialog, tab panel, and settings screen described in this PRD. Do NOT skip ANY screen — even if it seems minor.
+
+MANDATORY SCREENS:
+- If the PRD mentions "settings" or "ayarlar" → generate a Settings screen
+- If the PRD mentions tabs or bottom navigation → generate EACH tab view as a separate screen
+- If the PRD mentions modals (statistics, help, share, confirmation) → generate each as a separate screen
+- If the PRD mentions error states, empty states, loading states → generate those too
+- Generate at least as many screens as there are distinct views/pages/modals in the PRD
+
+All visible text must be in Turkish. Use a dark, modern theme.

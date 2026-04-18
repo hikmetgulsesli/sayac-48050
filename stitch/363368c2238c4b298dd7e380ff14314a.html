@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="tr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sayac-48050 - Sıfırlama Onayı</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700;900&amp;family=Inter:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container": "#1e1e32",
+                        "primary-container": "#fc536d",
+                        "tertiary-container": "#25a46d",
+                        "error-container": "#93000a",
+                        "on-primary-fixed": "#40000e",
+                        "secondary-fixed": "#84f8c4",
+                        "on-error": "#690005",
+                        "inverse-primary": "#b71d3f",
+                        "surface-bright": "#37374d",
+                        "surface-container-lowest": "#0c0c1f",
+                        "primary-fixed-dim": "#ffb2b7",
+                        "on-primary": "#67001c",
+                        "on-tertiary": "#003921",
+                        "on-secondary-container": "#003120",
+                        "background": "#111125",
+                        "on-error-container": "#ffdad6",
+                        "inverse-on-surface": "#2f2e43",
+                        "surface-container-high": "#28283d",
+                        "error": "#ffb4ab",
+                        "tertiary": "#67dc9f",
+                        "on-primary-fixed-variant": "#91002b",
+                        "on-tertiary-fixed-variant": "#005232",
+                        "surface-tint": "#ffb2b7",
+                        "on-secondary-fixed-variant": "#005138",
+                        "outline-variant": "#5a4042",
+                        "on-surface": "#e2e0fc",
+                        "tertiary-fixed": "#84f9ba",
+                        "on-background": "#e2e0fc",
+                        "secondary-container": "#22a476",
+                        "outline": "#a9898a",
+                        "on-secondary": "#003825",
+                        "surface-container-highest": "#333348",
+                        "primary-fixed": "#ffdadb",
+                        "on-secondary-fixed": "#002114",
+                        "secondary": "#66dca9",
+                        "secondary-fixed-dim": "#66dca9",
+                        "surface": "#111125",
+                        "on-surface-variant": "#e2bebf",
+                        "inverse-surface": "#e2e0fc",
+                        "on-tertiary-container": "#00311c",
+                        "on-tertiary-fixed": "#002111",
+                        "primary": "#ffb2b7",
+                        "surface-variant": "#333348",
+                        "on-primary-container": "#5b0017",
+                        "surface-container-low": "#1a1a2e",
+                        "tertiary-fixed-dim": "#67dc9f",
+                        "surface-dim": "#111125"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, h4, h5, h6, .font-headline { font-family: 'Space Grotesk', sans-serif; }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col antialiased selection:bg-primary-container selection:text-on-primary-container overflow-hidden">
+<!-- Faux Background Content (Blurred) -->
+<div class="fixed inset-0 z-0 flex flex-col items-center justify-center opacity-40 blur-md pointer-events-none">
+<div class="flex flex-col items-center justify-center h-full max-w-lg w-full px-6">
+<div class="font-headline font-black text-9xl tracking-tighter text-on-surface mb-8 ml-[-1rem]">
+                2,048
+            </div>
+<div class="font-body text-sm font-medium text-on-surface-variant uppercase tracking-widest bg-surface-container-high px-4 py-2 rounded-lg">
+                Current Count
+            </div>
+</div>
+</div>
+<!-- Modal Overlay Backdrop -->
+<div class="fixed inset-0 z-40 bg-surface-container-lowest/80 backdrop-blur-xl flex items-center justify-center p-4">
+<!-- Modal Container -->
+<div class="bg-surface-container-low w-full max-w-sm rounded-lg flex flex-col shadow-[0_48px_48px_-24px_rgba(0,0,0,0.5)] border-[0.5px] border-outline-variant/15 relative overflow-hidden">
+<!-- Tonal Shift Header Area -->
+<div class="bg-surface-container/50 px-6 pt-8 pb-4 flex flex-col items-center justify-center text-center">
+<!-- Warning Icon Container -->
+<div class="w-16 h-16 rounded-full bg-error-container/20 text-error flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">warning</span>
+</div>
+<h2 class="font-headline font-bold text-2xl text-on-surface mb-2">
+                    Uyarı
+                </h2>
+<p class="font-body text-base text-on-surface-variant leading-relaxed">
+                    Sayac sıfırlanacak. Onaylıyor musunuz?
+                </p>
+</div>
+<!-- Action Buttons Area -->
+<div class="px-6 pb-8 pt-4 flex flex-col gap-3">
+<!-- Primary / Danger Action -->
+<button class="w-full bg-error text-on-error font-body font-bold text-base py-4 px-6 rounded-xl transition-all duration-200 active:scale-95 active:bg-error-container hover:bg-error/90 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">delete</span>
+                    Evet
+                </button>
+<!-- Ghost / Secondary Action -->
+<button class="w-full bg-transparent text-on-surface-variant font-body font-medium text-base py-4 px-6 rounded-xl transition-colors duration-200 hover:bg-surface-container-high hover:text-on-surface active:bg-surface-container-highest">
+                    İptal
+                </button>
+</div>
+</div>
+</div>
+</body></html>

@@ -1,0 +1,25 @@
+# Sayac-48050 — Ürün Gereksinimleri Dokümanı (PRD)
+
+## 1. Genel Bakış
+Sayac-48050, kullanıcıların sayısal değerleri artırma, azaltma ve sıfırlama işlemlerini gerçekleştirebilecekleri basit ama erişilebilir bir web sayacı uygulamasıdır. Uygulama tarayıcıda localStorage ile veri kalıcılığı sağlar.
+
+## 2. Hedefler
+- Artırım/Azaltım/Sıfırla
+- Veri Kalıcılığı (localStorage)
+- Geçmiş Takibi (Son 5 kayıt)
+- Tema Desteği (Açık/Koyu)
+- WCAG 2.1 AA Erişilebilirlik
+- Mobil Uyumluluk
+
+## 3. Fonksiyonel Gereksinimler
+- **Artır**: +1
+- **Azalt**: -1
+- **Sıfırla**: 0 (Onay modalı ile)
+- **Geçmiş**: Son 5 değer, tıklayınca geri yükleme, temizleme özelliği.
+- **Tema**: Güneş/Ay ikonu ile geçiş.
+
+## 4. Tasarım Sistemi (Aesthetic: Minimal + Playful)
+- **Koyu Tema**: Arka plan #1a1a2e, Yüzey #16213e, Primary #e94560.
+- **Açık Tema**: Arka plan #f5f5f5, Yüzey #ffffff, Primary #3b82f6.
+- **Tipografi**: Space Grotesk (Başlıklar/Sayı), Inter (Gövde metni).
+- **İkonlar**: Lucide React.
